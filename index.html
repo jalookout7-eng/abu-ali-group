@@ -1,0 +1,1005 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Abu Ali Group — Leaders in Construction</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap');
+
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --blue: #1A56DB;
+    --blue-light: #3B82F6;
+    --blue-glow: rgba(26,86,219,0.35);
+    --dark: #0B0F1A;
+    --dark-navy: #0F1729;
+    --white: #F8FAFC;
+    --gray: #94A3B8;
+    --gray-light: #CBD5E1;
+  }
+
+  html { scroll-behavior: auto; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--dark);
+    color: var(--white);
+    overflow-x: hidden;
+  }
+
+  /* ── Frame Sequence Layer ── */
+  .frame-wrapper {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+  }
+
+  #frame-img {
+    width: 100%;
+    height: 110%;
+    object-fit: cover;
+    margin-top: -2%;
+  }
+
+  .frame-wrapper::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0;
+    width: 100%;
+    height: 22%;
+    background: linear-gradient(to top, #050508, transparent);
+    pointer-events: none;
+    z-index: 2;
+  }
+
+  .frame-wrapper::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%;
+    height: 15%;
+    background: linear-gradient(to bottom, rgba(5,5,8,0.75), transparent);
+    pointer-events: none;
+    z-index: 2;
+  }
+
+  /* ── Scroll Spacer ── */
+  .scroll-container {
+    height: 220vh;
+    position: relative;
+  }
+
+  /* ── Fixed Canvas Area ── */
+  .sticky-viewport {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100vw; height: 100vh;
+    z-index: 1;
+    background: linear-gradient(160deg, #050508 0%, #0a0a0f 30%, #0d0d12 60%, #050508 100%);
+    overflow: hidden;
+  }
+
+
+  /* ── Construction Image Layer (replaces exploded view) ── */
+  .construction-wrapper {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100vw;
+    height: 100vh;
+    opacity: 0;
+    z-index: 3;
+    will-change: opacity;
+  }
+
+  #construction-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: brightness(0.7);
+  }
+
+  .construction-wrapper::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom, rgba(0,0,0,0.5) 0%, rgba(0,0,0,0.15) 40%, rgba(0,0,0,0.15) 60%, rgba(0,0,0,0.6) 100%);
+    pointer-events: none;
+  }
+
+  /* ── Hero Text Overlay ── */
+  .hero-overlay {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    text-align: left;
+    padding-left: clamp(3rem, 8vw, 10rem);
+    pointer-events: none;
+    z-index: 10;
+  }
+
+  .hero-tag {
+    font-family: 'Inter', sans-serif;
+    font-weight: 500;
+    font-size: clamp(0.65rem, 1.1vw, 0.85rem);
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--blue-light);
+    margin-bottom: 1.2rem;
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeUp 1s 0.3s forwards;
+    will-change: transform;
+  }
+
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-weight: 600;
+    font-size: clamp(2.2rem, 6vw, 5.5rem);
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+    color: var(--white);
+    max-width: 800px;
+    opacity: 0;
+    transform: translateY(30px);
+    animation: fadeUp 1s 0.6s forwards;
+    text-shadow: 0 4px 40px rgba(0,0,0,0.7), 0 2px 10px rgba(0,0,0,0.5);
+    will-change: transform;
+  }
+
+  .hero-subtitle {
+    font-weight: 400;
+    font-size: clamp(1rem, 1.5vw, 1.2rem);
+    color: #ffffff;
+    margin-top: 1.5rem;
+    max-width: 520px;
+    line-height: 1.75;
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeUp 1s 0.9s forwards;
+    text-shadow: 0 2px 30px rgba(0,0,0,0.9), 0 1px 8px rgba(0,0,0,0.7), 0 0 60px rgba(0,0,0,0.5);
+    will-change: transform;
+    background: rgba(0,0,0,0.35);
+    padding: 0.8rem 1.2rem;
+    border-radius: 6px;
+    backdrop-filter: blur(4px);
+  }
+
+  .scroll-hint {
+    position: absolute;
+    bottom: 4.5rem;
+    left: 0;
+    right: 0;
+    margin: 0 auto;
+    width: fit-content;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    opacity: 0;
+    animation: fadeUp 1s 1.4s forwards;
+    z-index: 10;
+    will-change: transform;
+  }
+
+  .scroll-hint span {
+    font-size: 0.6rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--blue-light);
+    opacity: 0.7;
+  }
+
+  .scroll-line {
+    width: 1px;
+    height: 40px;
+    background: linear-gradient(to bottom, var(--blue), transparent);
+    animation: scrollPulse 2s infinite;
+  }
+
+  @keyframes fadeUp {
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes scrollPulse {
+    0%, 100% { opacity: 0.3; }
+    50% { opacity: 1; }
+  }
+
+  /* ── Phase Text (Exploded) ── */
+  .phase-text {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    opacity: 0;
+    z-index: 11;
+    pointer-events: none;
+  }
+
+  .phase-text h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.6rem, 3.5vw, 3rem);
+    font-weight: 600;
+    color: var(--white);
+    margin-bottom: 0.75rem;
+    text-shadow: 0 3px 20px rgba(0,0,0,0.8), 0 1px 6px rgba(0,0,0,0.6);
+  }
+
+  .phase-text p {
+    font-size: clamp(0.8rem, 1.2vw, 1rem);
+    color: #ffffff;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    font-weight: 500;
+    text-shadow: 0 2px 15px rgba(0,0,0,0.8), 0 1px 4px rgba(0,0,0,0.6);
+  }
+
+  /* ── Progress Bar ── */
+  .progress-bar {
+    position: fixed;
+    top: 0; left: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--blue), var(--blue-light));
+    z-index: 1000;
+    width: 0%;
+  }
+
+  /* ── Navigation ── */
+  .nav {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%;
+    padding: 1.2rem 3rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 100;
+    background: linear-gradient(to bottom, rgba(5,5,8,0.9), rgba(5,5,8,0.4), transparent);
+  }
+
+  .nav-logo {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+  }
+
+  .nav-logo img {
+    height: 42px;
+    width: auto;
+  }
+
+  .nav-logo-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: var(--white);
+    letter-spacing: 0.03em;
+    line-height: 1.2;
+  }
+
+  .nav-logo-text span { color: var(--blue-light); }
+
+  .nav-links {
+    display: flex;
+    gap: 2.5rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    color: #E2E8F0;
+    text-decoration: none;
+    font-size: 0.78rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    transition: color 0.3s;
+    font-weight: 500;
+    text-shadow: 0 1px 8px rgba(0,0,0,0.5);
+  }
+
+  .nav-links a:hover { color: var(--blue-light); }
+
+  /* ── Content Sections ── */
+  .content-sections {
+    position: relative;
+    z-index: 20;
+    background: linear-gradient(180deg, #050508 0%, #0a0a10 25%, #0d0d14 50%, #050508 100%);
+  }
+
+  .section {
+    padding: 8rem 2rem;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .section-tag {
+    font-size: 0.7rem;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: var(--blue-light);
+    margin-bottom: 1.5rem;
+    font-weight: 500;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 3.5rem);
+    font-weight: 500;
+    line-height: 1.15;
+    margin-bottom: 2rem;
+    color: var(--white);
+  }
+
+  .section-body {
+    font-size: 1.1rem;
+    line-height: 1.9;
+    color: #B8C5D6;
+    max-width: 700px;
+    font-weight: 300;
+  }
+
+  .section-body strong {
+    color: var(--white);
+    font-weight: 500;
+  }
+
+  /* ── Services Grid ── */
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+    margin-top: 3rem;
+  }
+
+  .service-card {
+    background: rgba(255,255,255,0.02);
+    border: 1px solid rgba(26,86,219,0.15);
+    border-radius: 12px;
+    padding: 2.5rem 2rem;
+    transition: border-color 0.3s, transform 0.3s, box-shadow 0.3s;
+  }
+
+  .service-card:hover {
+    border-color: var(--blue);
+    transform: translateY(-4px);
+    box-shadow: 0 8px 30px rgba(26,86,219,0.1);
+  }
+
+  .service-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 10px;
+    background: rgba(26,86,219,0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.3rem;
+    margin-bottom: 1.2rem;
+    color: var(--blue-light);
+  }
+
+  .service-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.25rem;
+    font-weight: 500;
+    margin-bottom: 0.75rem;
+    color: var(--white);
+  }
+
+  .service-card p {
+    font-size: 0.92rem;
+    line-height: 1.75;
+    color: #A0AEBF;
+    font-weight: 300;
+  }
+
+  /* ── Stats ── */
+  .stats-row {
+    display: flex;
+    gap: 4rem;
+    flex-wrap: wrap;
+    margin-top: 3rem;
+    padding-top: 3rem;
+    border-top: 1px solid rgba(255,255,255,0.06);
+  }
+
+  .stat { text-align: left; }
+
+  .stat-number {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    font-weight: 600;
+    color: var(--blue-light);
+    line-height: 1;
+  }
+
+  .stat-label {
+    font-size: 0.78rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--gray);
+    margin-top: 0.5rem;
+  }
+
+  /* ── Projects Gallery ── */
+  .projects-section {
+    padding: 8rem 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-auto-rows: 280px;
+    gap: 1.2rem;
+    margin-top: 3rem;
+  }
+
+  .project-card {
+    position: relative;
+    border-radius: 12px;
+    overflow: hidden;
+    cursor: pointer;
+  }
+
+  .project-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s ease;
+  }
+
+  .project-card:hover img {
+    transform: scale(1.06);
+  }
+
+  .project-card .project-label {
+    position: absolute;
+    bottom: 0; left: 0;
+    width: 100%;
+    padding: 2rem 1.5rem 1.2rem;
+    background: linear-gradient(to top, rgba(0,0,0,0.75), transparent);
+    pointer-events: none;
+  }
+
+  .project-label h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    font-weight: 500;
+    color: var(--white);
+  }
+
+  .project-label span {
+    font-size: 0.72rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--blue-light);
+    font-weight: 400;
+  }
+
+  .project-card.tall { grid-row: span 2; }
+  .project-card.wide { grid-column: span 2; }
+
+  @media (max-width: 768px) {
+    .projects-grid {
+      grid-template-columns: 1fr;
+      grid-auto-rows: 240px;
+    }
+    .project-card.tall { grid-row: span 1; }
+    .project-card.wide { grid-column: span 1; }
+  }
+
+  /* ── CTA Section ── */
+  .cta-section {
+    text-align: center;
+    padding: 10rem 2rem;
+    position: relative;
+  }
+
+  .cta-section::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 50%;
+    transform: translateX(-50%);
+    width: 1px;
+    height: 80px;
+    background: linear-gradient(to bottom, transparent, var(--blue));
+  }
+
+  .cta-btn {
+    display: inline-block;
+    margin-top: 2.5rem;
+    padding: 1rem 3rem;
+    background: var(--blue);
+    border: 1px solid var(--blue);
+    color: var(--white);
+    font-size: 0.8rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border-radius: 4px;
+    transition: background 0.3s, box-shadow 0.3s;
+    font-family: 'Inter', sans-serif;
+    cursor: pointer;
+    font-weight: 500;
+  }
+
+  .cta-btn:hover {
+    background: var(--blue-light);
+    box-shadow: 0 4px 20px var(--blue-glow);
+  }
+
+  /* ── Footer ── */
+  .footer {
+    padding: 4rem 2rem 3rem;
+    border-top: 1px solid rgba(255,255,255,0.05);
+  }
+
+  .footer-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1.5fr;
+    gap: 3rem;
+  }
+
+  .footer-brand p {
+    font-size: 0.88rem;
+    color: #A0AEBF;
+    line-height: 1.75;
+    margin-top: 1rem;
+  }
+
+  .footer-brand img {
+    height: 38px;
+  }
+
+  .footer h4 {
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--white);
+    margin-bottom: 1rem;
+    font-weight: 500;
+  }
+
+  .footer ul {
+    list-style: none;
+  }
+
+  .footer li {
+    margin-bottom: 0.5rem;
+  }
+
+  .footer li, .footer a {
+    font-size: 0.88rem;
+    color: #A0AEBF;
+    text-decoration: none;
+    transition: color 0.3s;
+  }
+
+  .footer a:hover { color: var(--blue-light); }
+
+  .social-links li a {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+
+  .social-links li a svg {
+    flex-shrink: 0;
+  }
+
+  .footer-bottom {
+    max-width: 1100px;
+    margin: 3rem auto 0;
+    padding-top: 2rem;
+    border-top: 1px solid rgba(255,255,255,0.05);
+    text-align: center;
+    font-size: 0.78rem;
+    color: #475569;
+  }
+
+  /* ── Reveal Animation ── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+
+  .reveal.shown {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ── Mobile ── */
+  @media (max-width: 768px) {
+    .nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    .nav-logo img { height: 34px; }
+    .section { padding: 5rem 1.5rem; }
+    .stats-row { gap: 2.5rem; }
+    .footer-inner { grid-template-columns: 1fr; gap: 2rem; }
+    #construction-img { width: 100vw; }
+  }
+</style>
+</head>
+<body>
+
+
+<!-- Progress Bar -->
+<div class="progress-bar" id="progressBar"></div>
+
+<!-- Navigation -->
+<nav class="nav">
+  <div class="nav-logo">
+    <img src="final_logo_white.png" alt="Abu Ali Group Logo" />
+  </div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- SCROLL-DRIVEN SECTION -->
+<div class="scroll-container" id="scrollContainer">
+  <div class="sticky-viewport">
+
+    <!-- Frame sequence (pre-extracted, instant load) -->
+    <div class="frame-wrapper" id="frameWrapper">
+      <img id="frame-img" src="frames/frame_001.jpg" alt="Villa 360" />
+    </div>
+
+    <!-- Construction / Heavy Machinery Image (full screen) -->
+    <div class="construction-wrapper" id="constructionWrapper">
+      <img id="construction-img"
+           src="https://images.pexels.com/photos/534220/pexels-photo-534220.jpeg?auto=compress&cs=tinysrgb&w=1920"
+           alt="Construction Site — Heavy Machinery" />
+    </div>
+
+    <!-- Hero Text -->
+    <div class="hero-overlay" id="heroOverlay">
+      <p class="hero-tag">Abu Ali Contracting L.L.C &mdash; Est. 2003</p>
+      <h1 class="hero-title">Leaders in<br/>Construction</h1>
+      <p class="hero-subtitle">With more than 20 years in construction, we are the leaders in luxury villas, commercial buildings, and precision-engineered structures across Dubai.</p>
+    </div>
+
+    <!-- Scroll Hint (centered on viewport) -->
+    <div class="scroll-hint" id="scrollHintEl">
+      <span>Scroll to explore</span>
+      <div class="scroll-line"></div>
+    </div>
+
+    <!-- Exploded Phase Text -->
+    <div class="phase-text" id="phaseText">
+      <h2>Built from the Ground Up</h2>
+      <p>Heavy machinery &bull; Precision engineering &bull; Trusted execution</p>
+    </div>
+
+  </div>
+</div>
+
+<!-- CONTENT SECTIONS -->
+<div class="content-sections">
+
+  <!-- About -->
+  <section class="section reveal" id="about">
+    <p class="section-tag">Who We Are</p>
+    <h2 class="section-title">Two Decades of<br/>Building Excellence</h2>
+    <div class="section-body">
+      <p>Established in October 2003, <strong>Abu Ali Contracting L.L.C</strong> has grown into one of Dubai's leading contracting firms under the visionary leadership of <strong>Mr. Arshad Mahmood</strong> — a respected name in the construction industry and former Owner/Director of Al Meher Contracting Co L.L.C.</p>
+      <br/>
+      <p>We bring together a capable team of qualified engineers, experienced supervisors, and skilled craftsmen — equipped with all the machinery and expertise to deliver projects that meet the most demanding standards of Dubai's construction industry.</p>
+    </div>
+    <div class="stats-row">
+      <div class="stat">
+        <div class="stat-number">2003</div>
+        <div class="stat-label">Established</div>
+      </div>
+      <div class="stat">
+        <div class="stat-number">50+</div>
+        <div class="stat-label">Completed Projects</div>
+      </div>
+      <div class="stat">
+        <div class="stat-number">35+</div>
+        <div class="stat-label">Happy Clients</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section class="section reveal" id="services">
+    <p class="section-tag">What We Build</p>
+    <h2 class="section-title">Crafted for<br/>Distinction</h2>
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-icon">&#9670;</div>
+        <h3>Super Deluxe Villas</h3>
+        <p>Bespoke luxury residences designed and built to the highest architectural standards, delivering unparalleled living experiences.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">&#9638;</div>
+        <h3>Commercial Buildings</h3>
+        <p>G+4 commercial and residential towers that combine structural integrity with contemporary design across Dubai.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">&#9651;</div>
+        <h3>Industrial &amp; Warehouses</h3>
+        <p>Large-scale industrial sheds and warehouse complexes engineered for functionality and durability.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">&#9674;</div>
+        <h3>Aluminium &amp; Glass</h3>
+        <p>Premium facade systems, curtain walls, and architectural glazing that define modern aesthetics.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">&#10052;</div>
+        <h3>HVAC Systems</h3>
+        <p>Full mechanical climate control systems designed for Dubai's demanding environment.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">&#9830;</div>
+        <h3>Wood &amp; Carpentry</h3>
+        <p>Fine joinery and bespoke woodwork, from structural elements to luxury interior finishes.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects Gallery -->
+  <section class="projects-section reveal" id="projects">
+    <p class="section-tag">Our Portfolio</p>
+    <h2 class="section-title">Latest Projects</h2>
+
+    <div class="projects-grid">
+
+      <!-- Hero render (your generated image) -->
+      <div class="project-card wide">
+        <img src="Landscape - Generated Image March 26, 2026 - 8_28PM.png" alt="Luxury Villa — Abu Ali" loading="lazy" />
+        <div class="project-label">
+          <span>Luxury Residential</span>
+          <h3>Modern Desert Villa</h3>
+        </div>
+      </div>
+
+      <!-- Dubai Skyline -->
+      <div class="project-card tall">
+        <img src="https://images.pexels.com/photos/1488520/pexels-photo-1488520.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Dubai Skyline" loading="lazy" />
+        <div class="project-label">
+          <span>Dubai, UAE</span>
+          <h3>City Skyline</h3>
+        </div>
+      </div>
+
+      <!-- Modern Villa Interior -->
+      <div class="project-card">
+        <img src="https://images.pexels.com/photos/28729467/pexels-photo-28729467.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Luxury Interior Design" loading="lazy" />
+        <div class="project-label">
+          <span>Interior Design</span>
+          <h3>Premium Living Spaces</h3>
+        </div>
+      </div>
+
+      <!-- Stylish Modern Villa -->
+      <div class="project-card">
+        <img src="https://images.pexels.com/photos/17174768/pexels-photo-17174768.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Stylish Modern Villa" loading="lazy" />
+        <div class="project-label">
+          <span>Residential</span>
+          <h3>Contemporary Villa</h3>
+        </div>
+      </div>
+
+      <!-- Dubai Aerial -->
+      <div class="project-card wide">
+        <img src="https://images.pexels.com/photos/7252278/pexels-photo-7252278.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Aerial View Dubai" loading="lazy" />
+        <div class="project-label">
+          <span>Commercial</span>
+          <h3>Dubai Urban Development</h3>
+        </div>
+      </div>
+
+      <!-- Modern Villa Exterior -->
+      <div class="project-card">
+        <img src="https://images.pexels.com/photos/7005454/pexels-photo-7005454.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Modern Villa Interior" loading="lazy" />
+        <div class="project-label">
+          <span>Residential</span>
+          <h3>Villa Interior Finishes</h3>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="section cta-section reveal" id="contact">
+    <p class="section-tag">Let's Build Together</p>
+    <h2 class="section-title">Your Vision.<br/>Our Precision.</h2>
+    <div class="section-body" style="margin: 0 auto; text-align: center;">
+      <p>We look forward to receiving your valued enquiries pertaining to any kind of civil, structural, or luxury construction works.</p>
+    </div>
+    <a href="mailto:info@abualigroupuae.com" class="cta-btn">Get In Touch</a>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <img src="final_logo_white.png" alt="Abu Ali Group" />
+        <p>Abu Ali Group proudly presents itself as the market leader in the construction sector with substantial experience in turn-key projects. <a href="#about">Learn More</a></p>
+      </div>
+      <div>
+        <h4>Services</h4>
+        <ul>
+          <li>Residential/Commercial Complexes</li>
+          <li>Industrial Sheds</li>
+          <li>HVAC</li>
+          <li>Aluminium and Glass</li>
+          <li>Wood and Carpentry</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul>
+          <li>Al Quoz 3, Dubai, UAE.</li>
+          <li>PO Box: 38230</li>
+          <li>Tel: +971 04 338 0044</li>
+          <li>Mob: +971 50 451 4266</li>
+          <li>Email: abualico@hotmail.com</li>
+          <li>GPS: 25&deg;9'39"N 55&deg;14'20"E</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Follow Us</h4>
+        <ul class="social-links">
+          <li><a href="#"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg> Facebook</a></li>
+          <li><a href="#"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.827 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z"/></svg> Twitter</a></li>
+          <li><a href="#"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg> Instagram</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      &copy; 2003 &ndash; 2026 <strong>Abu Ali Group</strong>. All rights reserved.
+    </div>
+  </footer>
+
+</div>
+
+<!-- SCRIPTS -->
+<script>
+(function() {
+  const frameImg = document.getElementById('frame-img');
+  const frameWrapper = document.getElementById('frameWrapper');
+  const constructionWrapper = document.getElementById('constructionWrapper');
+  const heroOverlay = document.getElementById('heroOverlay');
+  const phaseText = document.getElementById('phaseText');
+  const progressBar = document.getElementById('progressBar');
+  const scrollContainer = document.getElementById('scrollContainer');
+
+  const heroTag = heroOverlay.querySelector('.hero-tag');
+  const heroTitle = heroOverlay.querySelector('.hero-title');
+  const heroSub = heroOverlay.querySelector('.hero-subtitle');
+  const scrollHintEl = document.getElementById('scrollHintEl');
+
+  // ── Pre-extracted frames (40 JPEGs) ──
+  const TOTAL_FRAMES = 40;
+  const frameSrcs = [];
+  for (let i = 1; i <= TOTAL_FRAMES; i++) {
+    frameSrcs.push('frames/frame_' + String(i).padStart(3, '0') + '.jpg');
+  }
+
+  // Preload all frames into browser cache
+  frameSrcs.forEach(src => { const img = new Image(); img.src = src; });
+
+  function lerp(a, b, t) { return a + (b - a) * t; }
+
+  let smooth = {
+    frameIdx: 0,
+    frameOpacity: 1,
+    constructionOpacity: 0,
+    heroOpacity: 1,
+    tagY: 0, titleY: 0, subY: 0, hintY: 0,
+    phaseOpacity: 0,
+  };
+  let target = { ...smooth };
+  let currentFrame = -1;
+
+  const LERP_SPEED = 0.14;
+
+  function onScroll() {
+    const scrollTop = window.scrollY;
+    const containerHeight = scrollContainer.offsetHeight - window.innerHeight;
+    const progress = Math.min(Math.max(scrollTop / containerHeight, 0), 1);
+
+    // Progress bar
+    const totalHeight = document.body.scrollHeight - window.innerHeight;
+    progressBar.style.width = ((scrollTop / totalHeight) * 100) + '%';
+
+    // Frame index (0% – 55% of scroll)
+    const videoPhase = Math.min(progress / 0.55, 1);
+    target.frameIdx = videoPhase * (TOTAL_FRAMES - 1);
+
+    // Crossfade to construction image (50% – 72%)
+    const fadeStart = 0.50, fadeEnd = 0.72;
+    let crossfade = progress > fadeStart
+      ? Math.min((progress - fadeStart) / (fadeEnd - fadeStart), 1) : 0;
+    const easedFade = crossfade < 0.5
+      ? 2 * crossfade * crossfade
+      : 1 - Math.pow(-2 * crossfade + 2, 2) / 2;
+
+    target.frameOpacity = 1 - easedFade;
+    target.constructionOpacity = easedFade;
+
+    target.heroOpacity = progress < 0.25 ? 1 - (progress / 0.25) : 0;
+
+    const drift = progress * window.innerHeight;
+    target.tagY = -drift * 0.25;
+    target.titleY = -drift * 0.4;
+    target.subY = -drift * 0.55;
+    target.hintY = -drift * 0.15;
+
+    target.phaseOpacity = crossfade > 0.6 ? Math.min((crossfade - 0.6) / 0.3, 1) : 0;
+  }
+
+  function tick() {
+    const t = LERP_SPEED;
+
+    smooth.frameIdx = lerp(smooth.frameIdx, target.frameIdx, t);
+    smooth.frameOpacity = lerp(smooth.frameOpacity, target.frameOpacity, t);
+    smooth.constructionOpacity = lerp(smooth.constructionOpacity, target.constructionOpacity, t);
+    smooth.heroOpacity = lerp(smooth.heroOpacity, target.heroOpacity, t * 1.5);
+    smooth.tagY = lerp(smooth.tagY, target.tagY, t);
+    smooth.titleY = lerp(smooth.titleY, target.titleY, t);
+    smooth.subY = lerp(smooth.subY, target.subY, t);
+    smooth.hintY = lerp(smooth.hintY, target.hintY, t);
+    smooth.phaseOpacity = lerp(smooth.phaseOpacity, target.phaseOpacity, t);
+
+    // Swap frame image (only when index actually changes)
+    const fi = Math.round(Math.min(Math.max(smooth.frameIdx, 0), TOTAL_FRAMES - 1));
+    if (fi !== currentFrame) {
+      frameImg.src = frameSrcs[fi];
+      currentFrame = fi;
+    }
+
+    frameWrapper.style.opacity = smooth.frameOpacity;
+    constructionWrapper.style.opacity = smooth.constructionOpacity;
+    constructionWrapper.style.visibility = smooth.constructionOpacity < 0.01 ? 'hidden' : 'visible';
+
+    heroOverlay.style.opacity = smooth.heroOpacity;
+    heroTag.style.transform = `translate3d(0, ${smooth.tagY}px, 0)`;
+    heroTitle.style.transform = `translate3d(0, ${smooth.titleY}px, 0)`;
+    heroSub.style.transform = `translate3d(0, ${smooth.subY}px, 0)`;
+    scrollHintEl.style.transform = `translate3d(0, ${smooth.hintY}px, 0)`;
+
+    phaseText.style.opacity = smooth.phaseOpacity;
+
+    requestAnimationFrame(tick);
+  }
+
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+  requestAnimationFrame(tick);
+
+  // Reveal on scroll
+  const reveals = document.querySelectorAll('.reveal');
+  const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) entry.target.classList.add('shown');
+    });
+  }, { threshold: 0.12 });
+  reveals.forEach(el => revealObserver.observe(el));
+
+})();
+</script>
+
+</body>
+</html>
