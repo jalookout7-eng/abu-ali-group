@@ -235,12 +235,28 @@
   }
 
   .phase-text p {
-    font-size: clamp(0.8rem, 1.2vw, 1rem);
+    font-size: clamp(0.75rem, 1.2vw, 1rem);
     color: #ffffff;
     letter-spacing: 0.2em;
     text-transform: uppercase;
     font-weight: 500;
     text-shadow: 0 2px 15px rgba(0,0,0,0.8), 0 1px 4px rgba(0,0,0,0.6);
+    white-space: nowrap;
+  }
+
+  @media (max-width: 520px) {
+    .phase-text p {
+      white-space: normal;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.3rem;
+      font-size: 0.7rem;
+      letter-spacing: 0.15em;
+    }
+    .phase-text p .bull {
+      display: none;
+    }
   }
 
   /* ── Progress Bar ── */
@@ -684,7 +700,7 @@
     <!-- Exploded Phase Text -->
     <div class="phase-text" id="phaseText">
       <h2>Built from the Ground Up</h2>
-      <p>Heavy machinery &bull; Precision engineering &bull; Trusted execution</p>
+      <p><span>Heavy Machinery</span> <span class="bull">&bull;</span> <span>Precision Engineering</span> <span class="bull">&bull;</span> <span>Trusted Execution</span></p>
     </div>
 
   </div>
